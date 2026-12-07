@@ -636,8 +636,14 @@ body.admin-active {
   gap: 0.4rem;
 }
 
-.admin-upload-status {
+.admin-upload-feedback {
+  display: flex;
   min-height: 1.1rem;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.admin-upload-status {
   color: #3f5e4a;
   font-size: 0.71rem;
   line-height: 1.6;
@@ -647,6 +653,12 @@ body.admin-active {
   color: var(--color-aka);
   font-size: 0.74rem;
   line-height: 1.6;
+}
+
+.admin-upload-error {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(198, 40, 40, 0.3);
+  background: rgba(198, 40, 40, 0.06);
 }
 
 /* String lists and object items ----------------------------------------- */

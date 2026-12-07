@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -265,10 +266,28 @@ export function ImageField({
   hint?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [previewBroken, setPreviewBroken] = useState(false);
+
+  useEffect(() => {
+    if (!error) return;
+
+    // On a phone the image controls can sit below the fold. Bring the failure
+    // message into view so a rejected HEIC/oversized photo is never silent.
+    const timer = window.setTimeout(() => {
+      const behavior: ScrollBehavior = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches
+        ? "auto"
+        : "smooth";
+      feedbackRef.current?.scrollIntoView({ block: "nearest", behavior });
+    }, 80);
+
+    return () => window.clearTimeout(timer);
+  }, [error]);
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
@@ -335,7 +354,7 @@ export function ImageField({
             <input
               ref={inputRef}
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/avif"
+              accept="image/*,.heic,.heif"
               className="sr-only"
               onChange={(event) => {
                 const file = event.target.files?.[0];
@@ -385,18 +404,22 @@ export function ImageField({
           </div>
 
           <p className="admin-hint">
-            JPG, PNG, WebP or AVIF, up to 15 MB. Photos are resized to 2400px and
-            converted to WebP before upload.
+            JPG, PNG, WebP, AVIF, HEIC or HEIF, up to 15 MB. Photos are resized
+            to 2400px and converted before upload.
           </p>
 
-          <p className="admin-upload-status" role="status">
-            {notice}
-          </p>
-          {error && (
-            <p className="admin-error" role="alert">
-              {error}
-            </p>
-          )}
+          <div
+            ref={feedbackRef}
+            className="admin-upload-feedback"
+            aria-live="polite"
+          >
+            {notice && <p className="admin-upload-status">{notice}</p>}
+            {error && (
+              <p className="admin-error admin-upload-error" role="alert">
+                {error}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

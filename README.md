@@ -61,8 +61,10 @@ The studio lives at `/admin`. It includes:
   programs, why HIKADO, activities, gallery, CTA, contact and footer.
 - Add/remove/reorder controls for programs, gallery frames, values, principles,
   reasons and record rows.
-- Image uploads resized to 2400px and converted to WebP in the browser, stored
-  in the public `site-images` bucket.
+- Image uploads resized to 2400px and converted to WebP (JPEG when the browser
+  cannot encode WebP) in the browser, stored in the public `site-images` bucket.
+  JPG, PNG, WebP, AVIF, HEIC and HEIF sources are accepted; phone photos are
+  decoded and converted before upload.
 - Validation for missing copy, images and alt text before saving.
 - A final content row saved as JSON, so no database migration is needed when
   copy changes.
