@@ -92,8 +92,8 @@ export function Philosophy() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[22rem] items-center justify-center lg:col-span-5">
-            <div ref={ensoRef} className="relative w-full max-w-[24rem]">
+          <div className="relative flex flex-col items-center justify-center gap-5 sm:gap-6 lg:col-span-5 lg:min-h-[22rem] lg:gap-0">
+            <div ref={ensoRef} className="relative w-full max-w-[17rem] sm:max-w-[20rem] lg:max-w-[24rem]">
               <svg viewBox="0 0 320 320" className="h-auto w-full" aria-hidden="true">
                 <path
                   d={ENSO_PATH}
@@ -112,7 +112,7 @@ export function Philosophy() {
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="enso-mark pointer-events-none absolute inset-0 flex items-center justify-center pb-2 font-jp text-[6.5rem] leading-none text-paper">
+              <span className="enso-mark pointer-events-none absolute inset-0 flex items-center justify-center pb-2 font-jp text-[5rem] leading-none text-paper sm:text-[6.5rem]">
                 道
               </span>
             </div>
@@ -120,7 +120,7 @@ export function Philosophy() {
             <p className="jp absolute right-2 top-1/2 hidden -translate-y-1/2 text-[0.8rem] tracking-[0.35em] text-paper/65 sm:block" aria-hidden="true">
               空手道
             </p>
-            <p className="absolute bottom-0 left-0 max-w-[14rem] text-[0.75rem] leading-[1.7] text-smoke">
+            <p className="max-w-[18rem] text-center text-[0.75rem] leading-[1.7] text-smoke lg:absolute lg:bottom-0 lg:left-0 lg:max-w-[14rem] lg:text-left">
               Ensō — the circle drawn in one breath. A reminder that practice
               is never finished.
             </p>
